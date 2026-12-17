@@ -1,0 +1,33 @@
+name: 04 security
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Untrusted text, try a value with quotes and semicolons"
+        default: safe
+permissions: {}
+jobs:
+  injection-safe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # BAD (do not do): run: echo "${{ inputs.title }}"
+      - name: Pass untrusted data through env, then quote
+        env:
+          TITLE: ${{ inputs.title }}
+        run: printf 'title=%s\n' "$TITLE"
+      # Pin third-party actions to a full SHA in real use.
+      - uses: actions/checkout@v4
+
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod      # add required reviewers in Settings -> Environments
+    permissions:
+      contents: read
+      id-token: write      # needed for OIDC federation to a cloud provider
+    steps:
+      - name: Show OIDC availability (no cloud provider here)
+        run: |
+          echo "OIDC URL present: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL != '' }}"
+          echo "GITHUB_TOKEN is ephemeral and scoped to this job."

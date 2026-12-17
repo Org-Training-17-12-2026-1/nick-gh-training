@@ -1,0 +1,22 @@
+name: 05 custom actions
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  actions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: ./actions/hello-composite
+        with: { name: composite }
+      - id: j
+        uses: ./actions/hello-js
+        with: { name: js }
+      - id: d
+        uses: ./actions/hello-docker
+        with: { name: docker }
+      - run: |
+          echo "${{ steps.c.outputs.greeting }}"
+          echo "${{ steps.j.outputs.greeting }}"
+          echo "${{ steps.d.outputs.greeting }}"

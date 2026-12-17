@@ -1,0 +1,23 @@
+name: 03 service container
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: example
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Query
+        env:
+          PGPASSWORD: example
+        run: psql -h localhost -U postgres -c 'select version();'
