@@ -18,7 +18,7 @@ jobs:
           TITLE: ${{ inputs.title }}
         run: printf 'title=%s\n' "$TITLE"
       # Pin third-party actions to a full SHA in real use.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
   deploy:
     runs-on: ubuntu-latest
