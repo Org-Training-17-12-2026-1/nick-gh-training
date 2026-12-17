@@ -18,3 +18,8 @@ Exercises to do by hand after the first run:
 3. Add org and repo secrets/variables with the same name; see which wins.
 4. Disable a workflow, then delete its run history. Compare to deleting the file.
 5. Pin `actions/checkout` to a full commit SHA.
+
+## Course module labs
+- `06-first-workflow.yml`: module 02, runs on every push and prints repo details.
+- `07-pr-filters-concurrency.yml`: module 03, PR filters, schedule, concurrency cancel, timeout.
+- `.github/dependabot.yml` and `08-codeql.yml`: module 07.
