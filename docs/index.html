@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions Training - Org-Training-17-12-2026-1</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem}
+h1,h2{border-bottom:1px solid #8884;padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #8886;padding:.4rem .6rem;text-align:left}
+code{background:#8882;padding:0 .3rem;border-radius:4px}
+nav a{margin-right:.8rem}
+</style></head><body>
+<h1>GitHub Actions Training</h1>
+<p>Course notes, labs and exam preparation. Training date: 17 Dec 2026. Org: <code>Org-Training-17-12-2026-1</code>. Lab repo: <code>nick-gh-training</code>.</p>
+<nav><a href="#modules">Modules</a><a href="#labs">Labs repo</a><a href="#exam">GH-200 exam</a><a href="#plan">Study plan</a></nav>
+
+<h2 id="modules">Course modules</h2>
+
+<h3>Module 01: GitHub Overview</h3>
+<ul><li>What GitHub is and how the platform is organised</li>
+<li>Repositories, branches, commits, pull requests and issues</li>
+<li>Collaboration: code review, Projects</li>
+<li>Platform at a glance: Actions, Packages, Advanced Security, Copilot</li>
+<li>Access, permissions and repository settings, including branch protection</li></ul>
+
+<h3>Module 02: Actions Fundamentals and First Workflow</h3>
+<ul><li>Where Actions fits in the platform</li>
+<li>Building blocks: workflows, events, jobs, steps, actions, runners</li>
+<li>File structure and the <code>.github/workflows</code> folder</li>
+<li>Reading runs, logs and the Actions tab</li>
+<li>Well-Architected: operational excellence and reliability through repeatable runs</li></ul>
+<p><b>Labs:</b> explore the Actions tab and read a starter workflow log; create a first workflow that runs on every push and prints repository details.</p>
+
+<h3>Module 03: Triggers, Jobs and Expressions</h3>
+<ul><li>Events: push, pull_request, workflow_dispatch, schedule, with branch and path filters</li>
+<li>Jobs, steps, dependencies (<code>needs</code>) and conditions (<code>if</code>)</li>
+<li>Matrix strategy for several language versions or platforms</li>
+<li>Contexts, expressions and environment variables</li>
+<li>Concurrency and timeouts</li>
+<li>Well-Architected: performance efficiency and cost through targeted triggers and cancelled duplicate runs</li></ul>
+<p><b>Labs:</b> PR trigger with branch and path filters plus manual <code>workflow_dispatch</code>; matrix build for two language versions with a conditional step; scheduled run and a concurrency group that cancels duplicates.</p>
+
+<h3>Module 04: Continuous Integration: Build, Test and Package</h3>
+<ul><li>Build and test the sample .NET API and React application</li>
+<li>Marketplace actions for checkout and language setup</li>
+<li>Dependency caching and build artifacts</li>
+<li>Test results, status checks on PRs, required status checks with branch protection</li>
+<li>GitHub Packages for build output</li>
+<li>JFrog Platform and Artifactory vs GitHub Packages; publishing with the Setup JFrog CLI action</li>
+<li>Well-Architected: reliability through tests on every change, performance through caching</li></ul>
+<p><b>Labs:</b> build and test on every PR; add caching and upload test results; make the workflow a required status check on <code>main</code> and test a blocked merge.</p>
+
+<h3>Module 05: Secrets, Environments and Continuous Deployment</h3>
+<ul><li>Secrets and variables at repository, environment and organisation level</li>
+<li>Environments: required reviewers, wait timers, deployment branch rules</li>
+<li>Deployment workflows, approvals, the deployments view</li>
+<li>Release and rollback approach</li></ul>
+<p><b>Lab:</b> deploy the sample API to AWS Elastic Beanstalk from a workflow.</p>
+
+<h3>Module 06: Reusable Workflows and Custom Actions</h3>
+<ul><li>Reusable workflows: <code>workflow_call</code>, inputs, outputs, secrets</li>
+<li>Composite actions; JavaScript and container actions</li>
+<li>Starter workflows and the organisation <code>.github</code> repository</li>
+<li>Versioning and sharing internal actions</li>
+<li>Well-Architected: operational excellence and cost through one shared, reviewed pipeline</li></ul>
+<p><b>Labs:</b> convert the build workflow to a reusable one and call it from two repos; create a composite action; publish an organisation starter workflow.</p>
+
+<h3>Module 07: Runners, Security, Governance and Monitoring</h3>
+<ul><li>GitHub-hosted, larger and self-hosted runners; usage and cost</li>
+<li>Third-party action risk; Dependabot for actions; CodeQL in a workflow</li>
+<li>Org Actions policies: allowed actions, approval of runs from outside collaborators</li>
+<li>Monitoring: run history, re-runs, debug logging, usage metrics, audit log</li>
+<li>Copilot to draft and explain workflows, with human review</li></ul>
+
+<h2 id="labs">Lab repository</h2>
+<table><tr><th>File</th><th>Covers</th></tr>
+<tr><td><code>01-triggers-matrix.yml</code></td><td>dispatch inputs, schedule, matrix include/exclude, outputs, step summary, cache, artifacts</td></tr>
+<tr><td><code>02-reusable-callee/caller.yml</code></td><td><code>workflow_call</code> inputs, secrets, outputs</td></tr>
+<tr><td><code>03-service-container.yml</code></td><td>Postgres service with health checks</td></tr>
+<tr><td><code>04-security.yml</code></td><td>permissions, script injection, environment, OIDC permission</td></tr>
+<tr><td><code>05-custom-actions.yml</code></td><td>composite, JavaScript and Docker actions</td></tr>
+<tr><td><code>06-first-workflow.yml</code></td><td>module 02 first workflow</td></tr>
+<tr><td><code>07-pr-filters-concurrency.yml</code></td><td>module 03 filters, concurrency, timeout</td></tr>
+<tr><td><code>08-codeql.yml</code>, <code>dependabot.yml</code></td><td>module 07 security scanning and updates</td></tr></table>
+
+<h2 id="exam">Exam GH-200: GitHub Actions</h2>
+<ul><li>Intermediate level; 100 minutes; proctored through Pearson Vue; pass mark 700</li>
+<li>Retake allowed after 24 hours; languages: English, Spanish, Portuguese (Brazil), Korean, Japanese</li>
+<li>Objectives reworked in January 2026</li></ul>
+<table><tr><th>Domain</th><th>Weight</th></tr>
+<tr><td>Author and manage workflows</td><td>20-25%</td></tr>
+<tr><td>Manage GitHub Actions for the enterprise</td><td>20-25%</td></tr>
+<tr><td>Consume and troubleshoot workflows</td><td>15-20%</td></tr>
+<tr><td>Author and maintain actions</td><td>15-20%</td></tr>
+<tr><td>Secure and optimize automation</td><td>10-15%</td></tr></table>
+<p><a href="https://learn.microsoft.com/en-us/credentials/certifications/github-actions/">Certification page</a> |
+<a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-200">Study guide</a> |
+<a href="https://learn.microsoft.com/en-us/training/paths/github-actions/">Learn path</a> |
+<a href="https://docs.github.com/actions">GitHub Actions docs</a></p>
+
+<h2 id="plan">How to pass</h2>
+<ol><li>Go through the study-guide objectives and mark what you cannot yet do.</li>
+<li>Do the labs by hand, then the exercises in the repo README.</li>
+<li>Learn the distinctions: starter workflow vs reusable workflow vs composite action; disable vs delete; GITHUB_TOKEN vs PAT; secret scopes; hosted vs self-hosted runners.</li>
+<li>Security topics: script injection, least-privilege permissions, OIDC, SHA pinning, allow lists, attestations.</li>
+<li>Take the practice assessment and sandbox; review every wrong answer.</li></ol>
+</body></html>
