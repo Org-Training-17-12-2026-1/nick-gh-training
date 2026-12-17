@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modules · GitHub Actions Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav"><div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>Actions Training</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a class="active" href="modules.html">Modules</a>
+      <a href="labs.html">Labs</a>
+      <a href="exam.html">GH-200 Exam</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Curriculum</div>
+      <h1>Course <span class="grad">modules</span></h1>
+      <p class="lead">Each module lists its topics, its labs and the Well-Architected Framework pillars it supports.</p>
+    </section>
+
+    <article class="card module" id="m1">
+      <div class="num">01</div><h3>GitHub Overview</h3>
+      <ul>
+        <li>What GitHub is and how the platform is organised</li>
+        <li>Repositories, branches, commits, pull requests and issues</li>
+        <li>Collaboration features: code review, Projects</li>
+        <li>Platform at a glance: Actions, Packages, Advanced Security, Copilot</li>
+        <li>Access, permissions and repository settings, including branch protection</li>
+      </ul>
+    </article>
+
+    <article class="card module" id="m2">
+      <div class="num">02</div><h3>GitHub Actions Fundamentals and First Workflow</h3>
+      <ul>
+        <li>What GitHub Actions is and where it fits in the platform</li>
+        <li>Building blocks: workflows, events, jobs, steps, actions and runners</li>
+        <li>Workflow file structure and the <code>.github/workflows</code> folder</li>
+        <li>Reading runs, logs and the Actions tab</li>
+      </ul>
+      <p class="waf"><b>Well-Architected:</b> operational excellence and reliability through repeatable, automated runs.</p>
+      <div class="labs"><span class="tag">Labs</span>
+        <ul>
+          <li>Explore the Actions tab and read the log of a starter workflow run</li>
+          <li>Create a first workflow that runs on every push and prints repository details</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card module" id="m3">
+      <div class="num">03</div><h3>Triggers, Jobs and Expressions</h3>
+      <ul>
+        <li>Events: <code>push</code>, <code>pull_request</code>, <code>workflow_dispatch</code> and <code>schedule</code>, with branch and path filters</li>
+        <li>Jobs, steps, job dependencies and conditions</li>
+        <li>Matrix strategy for several language versions or platforms</li>
+        <li>Contexts, expressions and environment variables</li>
+        <li>Concurrency and timeouts</li>
+      </ul>
+      <p class="waf"><b>Well-Architected:</b> performance efficiency and cost optimisation through targeted triggers and cancelled duplicate runs.</p>
+      <div class="labs"><span class="tag">Labs</span>
+        <ul>
+          <li>Trigger on pull requests with branch and path filters, and run manually with <code>workflow_dispatch</code></li>
+          <li>Add a matrix build for two language versions and a conditional step</li>
+          <li>Add a scheduled run and a concurrency group that cancels duplicate runs</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card module" id="m4">
+      <div class="num">04</div><h3>Continuous Integration: Build, Test and Package</h3>
+      <ul>
+        <li>Build and test workflows for the sample .NET API and React application</li>
+        <li>Marketplace actions for checkout and language setup</li>
+        <li>Dependency caching and build artifacts</li>
+        <li>Test results and status checks on PRs; required status checks with branch protection</li>
+        <li>GitHub Packages for build output</li>
+        <li>JFrog Platform and Artifactory compared with GitHub Packages</li>
+        <li>Publishing build output to Artifactory with the Setup JFrog CLI action</li>
+      </ul>
+      <p class="waf"><b>Well-Architected:</b> reliability through automated tests on every change, and performance efficiency through caching.</p>
+      <div class="labs"><span class="tag">Labs</span>
+        <ul>
+          <li>Build and test the sample .NET API and React application on every pull request</li>
+          <li>Add dependency caching and upload test results as artifacts</li>
+          <li>Make the workflow a required status check on <code>main</code> and test a blocked merge</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card module" id="m5">
+      <div class="num">05</div><h3>Secrets, Environments and Continuous Deployment</h3>
+      <ul>
+        <li>Secrets and variables at repository, environment and organisation level</li>
+        <li>Environments with required reviewers, wait timers and deployment branch rules</li>
+        <li>Deployment workflows, approvals and the deployments view</li>
+        <li>Release and rollback approach</li>
+      </ul>
+      <div class="labs"><span class="tag">Lab</span>
+        <ul><li>Deploy the sample API to AWS Elastic Beanstalk from a workflow</li></ul>
+      </div>
+    </article>
+
+    <article class="card module" id="m6">
+      <div class="num">06</div><h3>Reusable Workflows and Custom Actions</h3>
+      <ul>
+        <li>Reusable workflows with <code>workflow_call</code>, inputs, outputs and secrets</li>
+        <li>Composite actions; JavaScript and container actions</li>
+        <li>Starter workflows and the organisation <code>.github</code> repository</li>
+        <li>Versioning and sharing internal actions</li>
+      </ul>
+      <p class="waf"><b>Well-Architected:</b> operational excellence and cost optimisation through one shared, reviewed pipeline instead of copies.</p>
+      <div class="labs"><span class="tag">Labs</span>
+        <ul>
+          <li>Convert the build workflow into a reusable workflow and call it from two repositories</li>
+          <li>Create a composite action for a common step and use it in a workflow</li>
+          <li>Publish an organisation starter workflow for new repositories</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card module" id="m7">
+      <div class="num">07</div><h3>Runners, Security, Governance and Monitoring</h3>
+      <ul>
+        <li>GitHub-hosted, larger and self-hosted runners; usage and cost</li>
+        <li>Risks of third-party actions; Dependabot updates for actions; CodeQL scanning</li>
+        <li>Organisation Actions policies: allowed actions and approval of runs from outside collaborators</li>
+        <li>Monitoring and troubleshooting: run history, re-runs, debug logging, usage metrics, audit log</li>
+        <li>GitHub Copilot to draft and explain workflows, with human review</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>Org-Training-17-12-2026-1 · Built with GitHub Pages</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labs · GitHub Actions Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav"><div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>Actions Training</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="modules.html">Modules</a>
+      <a class="active" href="labs.html">Labs</a>
+      <a href="exam.html">GH-200 Exam</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Hands-on</div>
+      <h1>Lab <span class="grad">workflows</span></h1>
+      <p class="lead">Every workflow lives in <a href="https://github.com/Org-Training-17-12-2026-1/nick-gh-training/tree/main/.github/workflows"><code>.github/workflows</code></a> and can be started from the Actions tab with <b>Run workflow</b>.</p>
+    </section>
+
+    <table class="table">
+      <thead><tr><th>Workflow</th><th>Module</th><th>Practises</th></tr></thead>
+      <tbody>
+        <tr><td><code>01-triggers-matrix.yml</code></td><td>03, 04</td><td>Dispatch inputs, schedule, matrix include/exclude, fail-fast, outputs, step summary, cache, artifacts</td></tr>
+        <tr><td><code>02-reusable-callee.yml</code><br><code>02-reusable-caller.yml</code></td><td>06</td><td><code>workflow_call</code> with inputs, secrets and outputs</td></tr>
+        <tr><td><code>03-service-container.yml</code></td><td>03</td><td>Postgres service container with health checks and ports</td></tr>
+        <tr><td><code>04-security.yml</code></td><td>05, 07</td><td>Least-privilege permissions, script injection, protected environment, OIDC permission</td></tr>
+        <tr><td><code>05-custom-actions.yml</code></td><td>06</td><td>Composite, JavaScript and Docker actions in <code>actions/</code></td></tr>
+        <tr><td><code>06-first-workflow.yml</code></td><td>02</td><td>Runs on every push and prints repository details</td></tr>
+        <tr><td><code>07-pr-filters-concurrency.yml</code></td><td>03</td><td>PR branch and path filters, schedule, concurrency cancel, timeout</td></tr>
+        <tr><td><code>08-codeql.yml</code> + <code>dependabot.yml</code></td><td>07</td><td>CodeQL scanning and Dependabot updates for actions</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Exercises to do by hand</h2>
+    <ol class="steps">
+      <li>Re-run only one failed matrix job from a run of <code>01-triggers-matrix</code>.</li>
+      <li>Add a required reviewer to the <code>prod</code> environment, then run <code>04-security</code> and approve it.</li>
+      <li>Create an org secret and a repo secret with the same name and see which one wins.</li>
+      <li>Disable a workflow, then compare that with deleting its file.</li>
+      <li>Pin <code>actions/checkout</code> to a full commit SHA and let Dependabot update it.</li>
+    </ol>
+  </main>
+
+  <footer>Org-Training-17-12-2026-1 · Built with GitHub Pages</footer>
+</body>
+</html>
