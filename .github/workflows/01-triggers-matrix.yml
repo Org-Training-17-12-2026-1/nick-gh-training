@@ -46,6 +46,7 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
         continue-on-error: ${{ matrix.experimental == true }}
+      - run: pip install -r requirements.txt
       - id: meta
         run: |
           echo "stamp=$(date +%s)" >> "$GITHUB_OUTPUT"
