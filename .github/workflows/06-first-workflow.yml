@@ -1,0 +1,14 @@
+name: 06 first workflow (module 02)
+on: push
+permissions:
+  contents: read
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "repo:   ${{ github.repository }}"
+          echo "ref:    ${{ github.ref }}"
+          echo "sha:    ${{ github.sha }}"
+          echo "actor:  ${{ github.actor }}"
+          echo "runner: ${{ runner.os }} / ${{ runner.arch }}"

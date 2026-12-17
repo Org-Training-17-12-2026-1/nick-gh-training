@@ -1,0 +1,17 @@
+name: 08 CodeQL (module 07)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: actions
+      - uses: github/codeql-action/analyze@v3
