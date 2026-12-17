@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GH-200 Exam · GitHub Actions Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav"><div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span>Actions Training</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="modules.html">Modules</a>
+      <a href="labs.html">Labs</a>
+      <a class="active" href="exam.html">GH-200 Exam</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Certification</div>
+      <h1>Exam <span class="grad">GH-200</span>: GitHub Actions</h1>
+      <p class="lead">Intermediate-level exam for DevOps engineers, developers and admins who automate with GitHub Actions. The objectives were reworked in January 2026.</p>
+      <div class="stats">
+        <div class="stat"><b>100</b><span>minutes</span></div>
+        <div class="stat"><b>700</b><span>score to pass</span></div>
+        <div class="stat"><b>24 h</b><span>before first retake</span></div>
+        <div class="stat"><b>5</b><span>languages</span></div>
+      </div>
+    </section>
+
+    <h2>Skills measured</h2>
+    <div class="card">
+      <div class="bar"><div class="bar-label">Author and manage workflows <span>20–25%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      <div class="bar"><div class="bar-label">Manage GitHub Actions for the enterprise <span>20–25%</span></div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      <div class="bar"><div class="bar-label">Consume and troubleshoot workflows <span>15–20%</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="bar"><div class="bar-label">Author and maintain actions <span>15–20%</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="bar"><div class="bar-label">Secure and optimize automation <span>10–15%</span></div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
+    </div>
+
+    <h2>Topics worth extra attention</h2>
+    <div class="grid">
+      <div class="card"><h3>Reuse models</h3><p>Starter workflow (copied once) vs reusable workflow (<code>workflow_call</code>, central) vs composite action (step logic).</p></div>
+      <div class="card"><h3>Data between steps</h3><p><code>GITHUB_OUTPUT</code>, <code>GITHUB_ENV</code>, <code>GITHUB_STEP_SUMMARY</code>, job outputs and artifacts.</p></div>
+      <div class="card"><h3>Secrets and variables</h3><p>Org, repo and environment scopes, precedence, and managing them through the REST API.</p></div>
+      <div class="card"><h3>Runners</h3><p>Hosted vs larger vs self-hosted, runner groups, preinstalled software and IP allow lists.</p></div>
+      <div class="card"><h3>Security</h3><p>Script injection, least-privilege <code>permissions</code>, OIDC, SHA pinning, allow lists and attestations.</p></div>
+      <div class="card"><h3>New in 2026</h3><p>YAML anchors and aliases, immutable actions and runner image changes.</p></div>
+    </div>
+
+    <h2>How to pass</h2>
+    <ol class="steps">
+      <li>Read every study-guide objective and mark what you cannot do yet.</li>
+      <li>Do the labs by hand, then the exercises on the <a href="labs.html">labs page</a>.</li>
+      <li>Learn the distinctions: disable vs delete a workflow, <code>GITHUB_TOKEN</code> vs PAT, secret scopes.</li>
+      <li>Take the free practice assessment and try the exam sandbox. Review every wrong answer against the docs.</li>
+      <li>Book the exam through Pearson Vue with a personal Microsoft account once you pass the practice test comfortably.</li>
+    </ol>
+
+    <h2>Resources</h2>
+    <div class="grid">
+      <a class="card" href="https://learn.microsoft.com/en-us/credentials/certifications/github-actions/"><h3>Certification page</h3><p>Exam details, scheduling and the practice assessment.</p></a>
+      <a class="card" href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-200"><h3>Study guide</h3><p>The full list of skills measured.</p></a>
+      <a class="card" href="https://learn.microsoft.com/en-us/training/paths/github-actions/"><h3>Learn path</h3><p>Automate your workflow with GitHub Actions.</p></a>
+      <a class="card" href="https://docs.github.com/actions"><h3>GitHub Actions docs</h3><p>Workflow syntax, actions and enterprise management.</p></a>
+    </div>
+  </main>
+
+  <footer>Org-Training-17-12-2026-1 · Built with GitHub Pages</footer>
+</body>
+</html>
