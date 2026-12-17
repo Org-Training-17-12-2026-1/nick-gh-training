@@ -1,0 +1,18 @@
+name: hello-composite
+description: Composite action with input and output
+inputs:
+  name:
+    description: Who to greet
+    default: world
+outputs:
+  greeting:
+    description: The greeting
+    value: ${{ steps.g.outputs.greeting }}
+runs:
+  using: composite
+  steps:
+    - id: g
+      shell: bash
+      env:
+        NAME: ${{ inputs.name }}
+      run: echo "greeting=hello $NAME" >> "$GITHUB_OUTPUT"

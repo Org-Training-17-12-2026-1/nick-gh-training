@@ -1,0 +1,74 @@
+name: 01 triggers and matrix
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Log level
+        type: choice
+        options: [info, debug]
+        default: info
+      fail_fast:
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    paths: [".github/workflows/01-*.yml"]
+
+permissions:
+  contents: read
+
+env:
+  GREETING: hello
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: ${{ inputs.fail_fast || false }}
+      max-parallel: 3
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04]
+        python: ["3.11", "3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.13"
+            experimental: true
+        exclude:
+          - os: ubuntu-24.04
+            python: "3.11"
+    outputs:
+      stamp: ${{ steps.meta.outputs.stamp }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+        continue-on-error: ${{ matrix.experimental == true }}
+      - id: meta
+        run: |
+          echo "stamp=$(date +%s)" >> "$GITHUB_OUTPUT"
+          echo "BUILD_ID=${{ github.run_id }}-${{ strategy.job-index }}" >> "$GITHUB_ENV"
+      - name: Summary
+        run: |
+          {
+            echo "### Build $BUILD_ID"
+            echo "| os | python |"
+            echo "|---|---|"
+            echo "| ${{ matrix.os }} | ${{ matrix.python }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: echo "::notice title=Greeting::$GREETING from ${{ matrix.os }}"
+      - run: echo "build" > out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.os }}-${{ matrix.python }}
+          path: out.txt
+          retention-days: 3
+
+  report:
+    needs: build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "stamp=${{ needs.build.outputs.stamp }} result=${{ needs.build.result }}"

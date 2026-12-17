@@ -1,0 +1,16 @@
+name: 02 reusable caller
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/02-reusable-callee.yml
+    with:
+      who: exam
+      shout: true
+    secrets: inherit
+  show:
+    needs: call
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.call.outputs.message }}"

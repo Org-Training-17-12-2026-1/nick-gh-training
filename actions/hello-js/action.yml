@@ -1,0 +1,11 @@
+name: hello-js
+description: JavaScript action, no dependencies
+inputs:
+  name:
+    default: world
+outputs:
+  greeting:
+    description: The greeting
+runs:
+  using: node20
+  main: index.js
